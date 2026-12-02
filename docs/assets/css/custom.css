@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap');
+
+:root {
+  --ink: #102f3c;
+  --muted: #58727a;
+  --paper: #f5f1e8;
+  --surface: #fffdf8;
+  --line: #d7ded8;
+  --teal: #087f82;
+  --teal-dark: #07545e;
+  --coral: #d96f50;
+  --yellow: #f1c96b;
+  --shadow: 0 18px 45px rgba(16, 47, 60, .09);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(circle at 8% 2%, rgba(241, 201, 107, .2), transparent 25rem),
+    radial-gradient(circle at 96% 32%, rgba(8, 127, 130, .09), transparent 28rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', ui-sans-serif, sans-serif;
+  font-size: 17px;
+  line-height: 1.72;
+}
+
+.page-header {
+  position: relative;
+  overflow: hidden;
+  padding: 5.2rem 1rem 4.7rem;
+  background:
+    linear-gradient(125deg, rgba(7, 84, 94, .98), rgba(16, 47, 60, .96) 62%, rgba(217, 111, 80, .88)),
+    var(--teal-dark);
+  text-align: left;
+}
+
+.page-header::after {
+  position: absolute;
+  right: -5rem;
+  bottom: -8rem;
+  width: 28rem;
+  height: 28rem;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.2rem rgba(255,255,255,.05), 0 0 0 4.4rem rgba(255,255,255,.035);
+  content: '';
+}
+
+.project-name,
+.project-tagline,
+.btn { position: relative; z-index: 1; }
+
+.project-name {
+  max-width: 62rem;
+  margin: 0 auto .6rem;
+  color: #fffdf8;
+  font-family: Newsreader, Georgia, serif;
+  font-size: clamp(2.7rem, 7vw, 5.8rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: .96;
+}
+
+.project-tagline {
+  max-width: 42rem;
+  margin: 0 auto;
+  color: #d5e7e2;
+  font-size: 1.08rem;
+  text-align: left;
+}
+
+.main-content {
+  max-width: 70rem;
+  padding: 3.8rem 2rem 7rem;
+}
+
+.main-content > h1:first-child { display: none; }
+
+.main-content h2 {
+  margin-top: 4.6rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: Newsreader, Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+
+.main-content h3 {
+  margin-top: 2.7rem;
+  color: var(--teal-dark);
+  font-size: 1.25rem;
+  letter-spacing: -.01em;
+}
+
+.main-content a { color: var(--teal); font-weight: 600; }
+.main-content a:hover { color: var(--coral); }
+
+.main-content > p:first-of-type {
+  max-width: 52rem;
+  margin: 0 0 2.2rem;
+  color: var(--teal-dark);
+  font-family: Newsreader, Georgia, serif;
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  line-height: 1.35;
+}
+
+.main-content code {
+  padding: .12em .35em;
+  border: 1px solid #d5e1dc;
+  border-radius: .3rem;
+  background: #eaf1ec;
+  color: var(--teal-dark);
+  font-family: 'DM Mono', monospace;
+  font-size: .82em;
+}
+
+.main-content pre {
+  margin: 1.5rem 0 2.2rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid rgba(8,127,130,.18);
+  border-left: 4px solid var(--coral);
+  border-radius: .35rem;
+  background: #102f3c;
+  box-shadow: var(--shadow);
+}
+
+.main-content pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #e9f4ec;
+}
+
+.main-content blockquote {
+  margin: 2rem 0;
+  padding: 1rem 1.4rem;
+  border-left: 4px solid var(--yellow);
+  background: rgba(255, 253, 248, .72);
+  color: var(--muted);
+}
+
+.main-content table {
+  display: block;
+  overflow-x: auto;
+  margin: 1.5rem 0 2rem;
+  border-collapse: collapse;
+  background: var(--surface);
+  box-shadow: 0 8px 26px rgba(16, 47, 60, .05);
+}
+
+.main-content th {
+  background: var(--teal-dark);
+  color: #fffdf8;
+  font-size: .82rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.main-content th,
+.main-content td { padding: .75rem .9rem; border: 1px solid var(--line); }
+.main-content tr:nth-child(even) td { background: #f7faf6; }
+
+.main-content hr { margin: 4rem 0; border: 0; border-top: 1px solid var(--line); }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .page-header { padding: 3.5rem 1rem 3.3rem; }
+  .project-tagline { font-size: .98rem; }
+  .main-content { padding: 2.4rem 1.1rem 4rem; }
+  .main-content h2 { margin-top: 3.2rem; }
+  .main-content pre { padding: 1rem; overflow-x: auto; }
+}
