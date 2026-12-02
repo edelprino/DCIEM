@@ -6,7 +6,7 @@ layout: default
 
 This repository contains a faithful transcription of the DCIEM (Defence and Civil Institute of Environmental Medicine) decompression model programs described in the 1973 report "Digital Computation of Decompression Profiles" (Nishi & Kuehn). The original source was available only as scanned images inside a PDF; the goal of this project is to recover a compilable and runnable version of the 1973 Fortran code.
 
-All example dives in `dives/` reproduce the reference output from the report.
+All three examples are checked numerically against their report appendices. Damaged scan digits are explicitly reconstructed and documented. See `dives/README.md` in the repository for provenance and tolerances.
 
 ## What's here
 
@@ -360,6 +360,7 @@ The KEY integer (first field of the input file) selects the dive mode:
 | KEY    | Mode                                                      |
 |--------|-----------------------------------------------------------|
 | 00     | Standard dive: descent at constant rate (RDES), ascent governed by safe ascent criterion. |
+| 01     | D6ST dive table analysis: follows the specified decompression stops, then continues the calculation at surface pressure until the safe ascent depth reaches sea level. |
 | 04     | Impulse dive: step impulse of pressure at time zero, maintained for a duration, then instantly returned to sea level. Used for calibration of pneumatic decompression computers. |
 | 05     | Flying after diving: standard dive followed by altitude calculations for 18 hours (1080 minutes) with output every 15 minutes. |
 | 10, 20, 30... | Repetitive dive: standard dive, surface interval, then another dive. N = KEY/10 is the number of repetitions. Compartment pressures at end of each dive are initial conditions for the next. |
@@ -457,9 +458,11 @@ descent time. The duration at each stop does NOT include the ascent time
 between stops — it is the time spent at the stop depth only. The program
 converts these durations to absolute times internally.
 
-If the safe ascent depth has not reached sea level at the termination of the
-last stop, the program continues to calculate the safe ascent depth until
-sea level is reached (continuous controlled ascent).
+For dive table analysis (`KEY=01`), Appendix 5 continues the calculation at
+surface pressure after the last stop, even while the safe ascent depth remains
+positive. Output intervals then start from the end of the last stop. This
+analyzes the imposed table; it is not continuous controlled ascent and does
+not imply that surfacing is safe.
 
 ### 5.4 Output File Format (NLDIV.LST)
 
@@ -680,8 +683,11 @@ Stop schedule:
 
 The program descends at 60 ft/min to 150 ft, stays until T=30, then ascends
 at 60 ft/min to the first stop (20 ft), holds for 8 minutes, ascends to the
-second stop (10 ft), holds for 24 minutes, and then continues with the safe
-ascent criterion until reaching sea level.
+second stop (10 ft), and holds for 24 minutes. It then sets ambient pressure
+to surface pressure and continues calculating compartment pressures until the
+safe ascent depth reaches sea level. This final phase analyzes the imposed
+table and does not represent a model-controlled ascent or imply that surfacing
+at the end of the last stop is safe.
 
 ---
 
@@ -694,8 +700,10 @@ The following changes were made to compile with modern Fortran compilers:
    standard Fortran OPEN/READ/WRITE/CLOSE/STOP.
 3. **D6ST ascent handling** added: the D6S listing (Appendix 1) only handles
    descent between input entries. Ascent between decompression stops using
-   RASC was added (label 55 and the duration-to-absolute-time conversion at
-   label 11) to support D6ST-style input.
+   RASC was added (label 55) to support D6ST-style input. For `KEY=01`, stop
+   durations are converted to absolute times on arrival at the stop (label 59),
+   excluding transit time. After the last stop, analysis continues at surface
+   pressure as in Appendix 5.
 4. **Transcription fix**: `GO TO 10` corrected to `GO TO 30` in the
    continuous controlled ascent section, matching the original listing.
 

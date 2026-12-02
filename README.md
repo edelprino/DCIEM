@@ -7,7 +7,7 @@ A faithful transcription of the DCIEM decompression model programs from the 1973
 ## What's here
 
 - `src/main.f` — Fortran source files transcribed from the 1973 document.
-- `dives/` — Input files (and corresponding expected outputs extracted from the report) for several example dives.
+- `dives/` — Input files, numerical references transcribed from the report, test comparator, and reference provenance.
 
 ## Run
 

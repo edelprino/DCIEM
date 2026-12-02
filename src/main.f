@@ -2,7 +2,7 @@
 
 PROGRAM DCIEM_MAIN
     REAL INDATA(2), OUTDAT(2)
-    LOGICAL FOUND,C,KTEST
+    LOGICAL FOUND,C,KTEST,STOPPENDING
     COMMON TITL(14), P(4), G(4), GBIG(4), AK(4,4), F(5)
     DATA INDATA(1), INDATA(2)/5HNLDIV,4H SRC /
     DATA OUTDAT(1), OUTDAT(2) /5HNLDIV,4H LST /
@@ -61,6 +61,9 @@ PROGRAM DCIEM_MAIN
     PBIGK=GBIG(K) + 33.
     TT = T
     C = .FALSE.
+    STOPPENDING = .FALSE.
+    TOUT0 = 0.
+    NS2 = 1
     NS3 = 5
     GO TO 30
 
@@ -77,15 +80,18 @@ PROGRAM DCIEM_MAIN
     NS2 = 1
     TL = T - .01
     IF (KEY.EQ.4) GO TO 59
-    IF ((G1+33.).LT.P1) THEN
-       T=T+TT
-       TL=T-.01
-    END IF
+! D6ST stop durations begin on arrival, not on departure.
+    STOPPENDING = KEY.EQ.1.AND.(G1+33.).LT.P1
     DP = .1 * RDES
     W2 = G1 + 33. - DP
 56  IF (P1.LT.W2) GO TO 58
     IF (P1.GT.(G1+33.+.1*RASC)) GO TO 55
 59  P1 = G1 + 33.
+    IF (STOPPENDING) THEN
+       T=T+TT+DTI
+       TL=T-.01
+       STOPPENDING=.FALSE.
+    END IF
     NS = 5
     GO TO 57
 55  DT=0.1
@@ -99,7 +105,7 @@ PROGRAM DCIEM_MAIN
 ! TEST FOR DESCENT PRESSURE AND TIME CHANGES
 
 57  IF (P1.NE.PLAST) DT=DTI
-19  IF (TT.LT.TL) GO TO 10
+19  IF (STOPPENDING.OR.TT.LT.TL) GO TO 10
     IF((TTEST.LT..05).OR.(TTEST.GT.(PTOUT-.05)))GO TO 11
 43  NS3=1
     GO TO 30
@@ -112,7 +118,7 @@ PROGRAM DCIEM_MAIN
 14  IF (GBIG(K).LT.W) K = I
     PBIGK=GBIG(K)+ 33.
     TT = TT + DT
-    TTEST = AMOD (TT,PTOUT)
+    TTEST = AMOD (TT-TOUT0,PTOUT)
     W= .5*DT
     IF((TTEST.GT.W).AND.(TTEST.LE.(PTOUT-W))) GO TO 32
     IF (KPT.EQ.1) DT=DTL
@@ -129,6 +135,12 @@ PROGRAM DCIEM_MAIN
     GO TO 1
 
 12  PMIN = 33.
+! Appendix 5 continues the analysis at surface pressure after the stops.
+    IF (KEY.EQ.1) THEN
+       DT=DTL
+       TOUT0=TT
+       GO TO 21
+    END IF
 
 ! TEST FOR IMPULSE ASCENT
 
