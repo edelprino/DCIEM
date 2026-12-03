@@ -1,0 +1,42 @@
+- title: Overview
+  id: overview
+  number: ""
+- title: Getting started
+  id: whats-here
+  number: ""
+- title: Run
+  id: run
+  number: ""
+- title: Contributing
+  id: contributing
+  number: ""
+- title: Safety disclaimer
+  id: safety-disclaimer
+  number: ""
+- title: Technical reference
+  id: technical-reference
+  number: ""
+- title: Background
+  id: 1-background
+  number: "01"
+- title: Theory
+  id: 2-theory
+  number: "02"
+- title: Numerical analysis
+  id: 3-numerical-analysis
+  number: "03"
+- title: Program variants
+  id: 4-program-variants
+  number: "04"
+- title: D6S program
+  id: 5-d6s-program--detailed-reference
+  number: "05"
+- title: Code structure
+  id: 6-code-structure-and-control-flow
+  number: "06"
+- title: Appendix examples
+  id: 7-appendix-examples-from-the-report
+  number: "07"
+- title: Source changes
+  id: 8-changes-from-the-1973-source
+  number: "08"

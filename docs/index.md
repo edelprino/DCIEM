@@ -2,7 +2,8 @@
 layout: default
 ---
 
-# DCIEM Decompression Model (1973) — Fortran IV transcription
+## Overview
+{: #overview}
 
 This repository contains a faithful transcription of the DCIEM (Defence and Civil Institute of Environmental Medicine) decompression model programs described in the 1973 report "Digital Computation of Decompression Profiles" (Nishi & Kuehn). The original source was available only as scanned images inside a PDF; the goal of this project is to recover a compilable and runnable version of the 1973 Fortran code.
 
@@ -35,12 +36,14 @@ Please open a PR with:
 
 ## Safety disclaimer
 
-This code is a historical and research reconstruction of a 1973 decompression model.
-It is not validated for real-world dive planning or life-support decisions. **Do not use it to plan dives.**
+> This code is a historical and research reconstruction of a 1973 decompression model.
+> It is not validated for real-world dive planning or life-support decisions. **Do not use it to plan dives.**
+{: .safety-notice}
 
 ---
 
-# Technical Reference
+## Technical Reference
+{: .reference-heading}
 
 This section consolidates all information from the 1973 DCIEM Report No. 884,
 "Digital Computation of Decompression Profiles" by R.Y. Nishi and L.A. Kuehn.

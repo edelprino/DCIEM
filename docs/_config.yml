@@ -1,10 +1,10 @@
 title: DCIEM Decompression Model (1973)
 description: Fortran IV transcription of the 1973 DCIEM digital decompression programs
-remote_theme: pages-themes/cayman@v0.2.0
+theme: jekyll-theme-cayman
 
 math: mathjax
 
-url: ""
+url: "https://edelprino.github.io"
 baseurl: "/DCIEM"
 
 exclude:

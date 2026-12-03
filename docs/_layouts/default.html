@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102f3c">
+    {% seo %}
+    {% include head-custom.html %}
+    <script src="{{ '/assets/js/docs.js' | relative_url }}" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="page-header">
+      <div class="header-inner">
+        <div class="masthead"><a href="{{ '/' | relative_url }}">DCIEM / Research archive</a><span>Report No. 884 · 1973</span></div>
+        <p class="eyebrow">Historical computing / Technical documentation</p>
+        <h1>DCIEM<br>Decompression Model</h1>
+        <p class="project-tagline">A faithful Fortran IV transcription of the 1973 digital decompression programs by Nishi &amp; Kuehn.</p>
+        <div class="header-actions">
+          <a class="button" href="#technical-reference">Explore the reference <span aria-hidden="true">&darr;</span></a>
+          <a class="source-link" href="https://github.com/edelprino/DCIEM">View source on GitHub <span aria-hidden="true">&nearr;</span></a>
+        </div>
+      </div>
+    </header>
+    <div class="docs-layout">
+      <aside class="sidebar">
+        <nav aria-label="Documentation sections">
+          <details class="contents" open>
+            <summary>On this page</summary>
+            <ol>
+              {% for section in site.data.navigation %}
+              <li><a href="#{{ section.id }}"><span class="section-number" aria-hidden="true">{{ section.number }}</span>{{ section.title }}</a></li>
+              {% endfor %}
+            </ol>
+          </details>
+          <a class="back-top" href="#top">Back to top &uarr;</a>
+        </nav>
+      </aside>
+      <main id="main-content" class="main-content" tabindex="-1">
+        {{ content }}
+        <footer class="site-footer">DCIEM / 1973 research reconstruction<br>Historical reference only. Not for dive planning.</footer>
+      </main>
+    </div>
+  </body>
+</html>
